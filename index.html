@@ -1,10 +1,423 @@
+<!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
-</head>
+    <title>Purple & Blue Dashboard</title>
+    <link rel="stylesheet" href="style3.css"> </head>
 <body>
-    <h1>what you got here.</h1>
+
+    <div class="dashboard-layout">
+
+        <aside class="sidebar-v3">
+            <div class="logo-v3">
+                <span class="purple-text">P&B</span> Dash
+            </div>
+            <nav class="nav-v3">
+                <ul>
+                    <li><a href="#" class="active-v3">🏠 Overview</a></li>
+                    <li><a href="#">📈 Metrics</a></li>
+                    <li><a href="#">⚙️ Configuration</a></li>
+                    <li><a href="#">📧 Messaging</a></li>
+                    <li><a href="#">🧩 Integrations</a></li>
+                </ul>
+            </nav>
+        </aside>
+
+        <main class="main-content-v3">
+            
+            <header class="header-v3">
+                <div class="search-v3">
+                    <input type="text" placeholder="Search data or navigation...">
+                    <button>🔎</button>
+                </div>
+                <div class="user-v3">
+                    <span class="user-name">Sarah Connor</span>
+                    <div class="user-avatar">SC</div>
+                </div>
+            </header>
+
+            <h2>Dashboard Summary</h2>
+
+            <section class="stat-cards-v3">
+                <div class="card-v3 primary-stat">
+                    <p class="card-title">New Users</p>
+                    <div class="stat-detail">
+                        <span class="stat-value">2,105</span>
+                        <span class="stat-change blue-accent">+12.5%</span>
+                    </div>
+                </div>
+                <div class="card-v3 secondary-stat">
+                    <p class="card-title">Tickets Closed</p>
+                    <div class="stat-detail">
+                        <span class="stat-value">489</span>
+                        <span class="stat-change purple-accent">98%</span>
+                    </div>
+                </div>
+                <div class="card-v3 tertiary-stat">
+                    <p class="card-title">Server Load</p>
+                    <div class="stat-detail">
+                        <span class="stat-value">55%</span>
+                        <span class="stat-change red-accent">Warning</span>
+                    </div>
+                </div>
+            </section>
+
+            <section class="grid-widgets-v3">
+                <div class="widget-v3 full-width">
+                    <h4>Monthly Performance Graph</h4>
+                    <div class="chart-area-v3">
+                        [Placeholder for Chart/Visualization]
+                    </div>
+                </div>
+                <div class="widget-v3 half-width">
+                    <h4>Recent Activity Log</h4>
+                    <ul class="activity-list">
+                        <li><span class="blue-accent">User Login:</span> Sarah M. accessed the reports.</li>
+                        <li><span class="purple-accent">Data Update:</span> Metric 3 updated successfully.</li>
+                        <li><span class="red-accent">Error:</span> Database connection failed at 02:00 UTC.</li>
+                        <li><span class="blue-accent">New Ticket:</span> Ticket #58 opened by John D.</li>
+                    </ul>
+                </div>
+                <div class="widget-v3 half-width">
+                    <h4>Top Products</h4>
+                    <table class="data-table-v3">
+                        <thead>
+                            <tr><th>Product</th><th>Sales</th><th>Status</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>Product X</td><td>$15k</td><td><span class="status-badge blue-accent">Active</span></td></tr>
+                            <tr><td>Product Y</td><td>$10k</td><td><span class="status-badge purple-accent">New</span></td></tr>
+                            <tr><td>Product Z</td><td>$5k</td><td><span class="status-badge red-accent">Retired</span></td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
 </body>
 </html>
+
+<style>
+    /* --- Color Variables --- */
+:root {
+    --dark-primary: #2c3e50;    /* Dark Charcoal/Blue */
+    --purple-accent: #8e44ad;   /* Amethyst */
+    --blue-accent: #3498db;     /* Bright Blue */
+    --red-accent: #e74c3c;      /* Contrast Red */
+    --bg-light: #ecf0f1;        /* Light Gray Background */
+    --text-dark: #34495e;       /* Dark Text */
+    --text-light: #ffffff;
+    --card-surface: #ffffff;
+    --border-subtle: #bdc3c7;   /* Subtle Border Gray */
+}
+
+/* --- Global Reset and Base --- */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+    background-color: var(--bg-light);
+    line-height: 1.6;
+    color: var(--text-dark);
+}
+
+/* --- Dashboard Layout (Flexbox) --- */
+.dashboard-layout {
+    display: flex; 
+    min-height: 100vh;
+}
+
+/* --- Sidebar Styling --- */
+.sidebar-v3 {
+    width: 260px;
+    background-color: var(--dark-primary);
+    color: var(--text-light);
+    flex-shrink: 0;
+    box-shadow: 2px 0 10px rgba(0, 0, 0, 0.2);
+}
+
+.logo-v3 {
+    font-size: 1.8rem;
+    font-weight: 700;
+    padding: 30px 20px;
+    text-align: center;
+}
+
+.purple-text {
+    color: var(--purple-accent);
+}
+
+.nav-v3 ul {
+    list-style: none;
+    padding: 10px 0;
+}
+
+.nav-v3 ul li a {
+    display: block;
+    padding: 15px 25px;
+    text-decoration: none;
+    color: rgba(255, 255, 255, 0.8);
+    transition: background-color 0.2s, color 0.2s;
+}
+
+.nav-v3 ul li a:hover {
+    background-color: rgba(0, 0, 0, 0.2);
+    color: var(--text-light);
+}
+
+.nav-v3 ul li a.active-v3 {
+    background-color: var(--purple-accent);
+    color: var(--text-light);
+    border-right: 5px solid var(--blue-accent);
+    font-weight: 600;
+}
+
+/* --- Main Content Area --- */
+.main-content-v3 {
+    flex-grow: 1;
+    padding: 30px;
+}
+
+.main-content-v3 h2 {
+    color: var(--text-dark);
+    margin-bottom: 25px;
+    border-bottom: 1px solid var(--border-subtle);
+    padding-bottom: 10px;
+}
+
+/* --- Header & Search --- */
+.header-v3 {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 0;
+    margin-bottom: 30px;
+}
+
+.search-v3 {
+    display: flex;
+    width: 400px;
+    max-width: 100%;
+}
+
+.search-v3 input {
+    flex-grow: 1;
+    padding: 10px 15px;
+    border: 1px solid var(--border-subtle);
+    border-radius: 4px 0 0 4px;
+    font-size: 0.95rem;
+    outline: none;
+}
+
+.search-v3 button {
+    background-color: var(--blue-accent);
+    color: var(--text-light);
+    border: none;
+    padding: 10px 15px;
+    cursor: pointer;
+    border-radius: 0 4px 4px 0;
+    transition: background-color 0.2s;
+}
+
+.search-v3 button:hover {
+    background-color: #2980b9;
+}
+
+.user-v3 {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.user-avatar {
+    width: 40px;
+    height: 40px;
+    background-color: var(--purple-accent);
+    color: var(--text-light);
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-weight: bold;
+    font-size: 0.9rem;
+}
+
+/* --- Stat Cards Styling --- */
+.stat-cards-v3 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 25px;
+    margin-bottom: 40px;
+}
+
+.card-v3 {
+    background-color: var(--card-surface);
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+}
+
+.card-title {
+    font-size: 0.9rem;
+    color: var(--text-dark);
+    margin-bottom: 10px;
+    font-weight: 500;
+}
+
+.stat-detail {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+}
+
+.stat-value {
+    font-size: 2.2rem;
+    font-weight: 700;
+    color: var(--text-dark);
+}
+
+.stat-change {
+    font-weight: 600;
+    font-size: 0.9rem;
+    padding: 3px 8px;
+    border-radius: 4px;
+}
+
+/* Color accents on stats */
+.blue-accent { color: var(--blue-accent); background-color: rgba(52, 152, 219, 0.1); }
+.purple-accent { color: var(--purple-accent); background-color: rgba(142, 68, 173, 0.1); }
+.red-accent { color: var(--red-accent); background-color: rgba(231, 76, 60, 0.1); }
+
+/* --- Grid Widgets (Main Content) --- */
+.grid-widgets-v3 {
+    display: grid;
+    grid-template-columns: 2fr 1fr; /* Example ratio */
+    gap: 25px;
+}
+
+.widget-v3 {
+    background-color: var(--card-surface);
+    padding: 25px;
+    border-radius: 8px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+}
+
+.widget-v3 h4 {
+    margin-bottom: 20px;
+    color: var(--dark-primary);
+    font-weight: 600;
+}
+
+/* Full width widget for the chart */
+.full-width {
+    grid-column: 1 / 3; 
+}
+
+.chart-area-v3 {
+    height: 300px;
+    background-color: var(--bg-light);
+    border: 1px dashed var(--border-subtle);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: var(--text-dark);
+    border-radius: 4px;
+}
+
+/* Activity List */
+.activity-list {
+    list-style: none;
+    padding: 0;
+}
+
+.activity-list li {
+    padding: 10px 0;
+    border-bottom: 1px dashed var(--border-subtle);
+    font-size: 0.9rem;
+    color: var(--text-medium);
+}
+
+.activity-list li:last-child {
+    border-bottom: none;
+}
+
+/* Data Table */
+.data-table-v3 {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.data-table-v3 th, .data-table-v3 td {
+    padding: 12px;
+    text-align: left;
+    border-bottom: 1px solid #f2f4f6;
+    font-size: 0.9rem;
+}
+
+.data-table-v3 th {
+    background-color: var(--bg-light);
+    font-weight: 600;
+    color: var(--text-dark);
+}
+
+.status-badge {
+    padding: 4px 8px;
+    border-radius: 12px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    display: inline-block;
+}
+
+/* --- Mobile Responsiveness --- */
+@media (max-width: 992px) {
+    .dashboard-layout {
+        flex-direction: column;
+    }
+    .sidebar-v3 {
+        width: 100%;
+        box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    }
+    .logo-v3 {
+        display: none;
+    }
+    .nav-v3 ul {
+        display: flex;
+        justify-content: space-around;
+        padding: 5px 0;
+    }
+    .nav-v3 ul li a {
+        padding: 10px 15px;
+        text-align: center;
+        border-right: none;
+    }
+    .nav-v3 ul li a.active-v3 {
+        border-right: none;
+        border-bottom: 3px solid var(--blue-accent);
+        background-color: transparent;
+    }
+    .main-content-v3 {
+        padding: 20px;
+    }
+    .header-v3 {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 15px;
+    }
+    .search-v3 {
+        width: 100%;
+    }
+    .grid-widgets-v3 {
+        grid-template-columns: 1fr;
+    }
+    .full-width {
+        grid-column: 1 / 2;
+    }
+}
+</style>
